@@ -159,9 +159,10 @@ class ViTMAEWrapper(ModelWrapper):
         seq_length = self.model.embeddings.num_patches  # Number of patches
         fixed_noise = torch.zeros(batch_size, seq_length, device=x.device)
 
-        outputs = self.model(pixel_values=x)#, noise=fixed_noise)
+        outputs = self.model(pixel_values=x, noise=fixed_noise)
         # Return pooled representation instead of full transformer output
-        return outputs.last_hidden_state[:, 0]
+        pooled = outputs.last_hidden_state[:, 0]
+        return pooled
 
 class UnifiedPreprocessor:
     """Unified preprocessor that handles various input formats and converts them for model consumption."""

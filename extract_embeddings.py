@@ -241,13 +241,13 @@ def main():
     # args = parser.parse_args()
 
     dataset_path = '/scratch/agjma/Sebastian/Datasets/'
-    output_path = '/scratch/agjma/Sebastian/Embedding_Avg_NoCLS/'
-    #dataset_list = ["blocks_0.npz", "blocks_10.npz", "blocks_15.npz", "blocks_20.npz", "blocks_30.npz", "blocks_free.npz", "fruit_all_same_0.npz", "fruit_all_same_20.npz", "fruit_all_same_40.npz", "fruit_all_same_60.npz", "words_normal.npz", "words_pseudo.npz", "words_random.npz"]
-    #dataset_list = ["blocks_0.npz", "blocks_10.npz", "blocks_15.npz", "blocks_20.npz", "blocks_30.npz", "blocks_free.npz", "fruit_all_same_0.npz", "fruit_all_same_20.npz", "fruit_all_same_40.npz", "fruit_all_same_60.npz", "words_normal.npz", "words_pseudo.npz", "words_random.npz"]
-    dataset_list = ["blocks2_free.npz"]
+    output_path = '/scratch/agjma/Sebastian/Embedding_Avg/'
+    dataset_list = ["blocks_0.npz", "blocks_10.npz", "blocks_15.npz", "blocks_20.npz", "blocks_30.npz", "blocks_free.npz", "fruit_all_same_0.npz", "fruit_all_same_20.npz", "fruit_all_same_40.npz", "fruit_all_same_60.npz", "words_normal.npz", "words_pseudo.npz", "words_random.npz"]
+    # srun -N 1 -n 1 -c 4 --mem=64G --gres=gpu:1 --nodelist=comp-gpu[04,05,14] --pty bash
     model_list = ['dinov2', 'dinov3', 'clip', 'vit', 'vitmae']
-    #model_list = model_list[::-1]
+    #model_list = ['vitmae']
     model_size_list = ['base', 'large', 'huge']
+    #model_size_list = ['huge']
 
     # Create output directory if it doesn't exist
     Path(output_path).mkdir(parents=True, exist_ok=True)
